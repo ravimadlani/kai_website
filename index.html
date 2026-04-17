@@ -1,0 +1,112 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover" />
+    <meta name="theme-color" content="#EF0107" />
+    <title>Kai's Arsenal Penalty Shootout</title>
+    <meta name="description" content="Take penalties at the Emirates — answer Arsenal trivia to power up your shot and beat the keeper." />
+    <link rel="preconnect" href="https://fonts.googleapis.com" />
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+    <link href="https://fonts.googleapis.com/css2?family=Bebas+Neue&family=Inter:wght@400;600;800&display=swap" rel="stylesheet" />
+    <link rel="stylesheet" href="styles.css" />
+    <link rel="icon" type="image/svg+xml" href="assets/favicon.svg" />
+  </head>
+  <body>
+    <!-- Intro screen -->
+    <section id="intro" class="screen screen--active">
+      <div class="intro__bg" aria-hidden="true"></div>
+      <div class="intro__card">
+        <div class="crest" aria-label="Arsenal crest">
+          <img src="assets/crest.svg" alt="Arsenal crest" width="120" height="140" />
+        </div>
+        <h1 class="intro__title">Kai's Arsenal<br /><span>Penalty Shootout</span></h1>
+        <p class="intro__tag">Answer Arsenal trivia. Power up. Beat the keeper.</p>
+        <button id="btnStart" class="btn btn--primary">Kick off</button>
+        <div class="intro__hint">Best of 5 — COYG</div>
+      </div>
+    </section>
+
+    <!-- Trivia screen -->
+    <section id="trivia" class="screen">
+      <header class="topbar">
+        <div class="topbar__score">
+          <span class="label">Round</span>
+          <span id="roundIndicator">1 / 5</span>
+        </div>
+        <div class="topbar__score">
+          <span class="label">Goals</span>
+          <span id="scoreGoals">0</span>
+        </div>
+        <div class="topbar__score">
+          <span class="label">Saves</span>
+          <span id="scoreSaves">0</span>
+        </div>
+      </header>
+      <div class="trivia__card">
+        <div class="trivia__meter">
+          <div class="trivia__meter-row">
+            <span class="dot" data-q="1"></span>
+            <span class="dot" data-q="2"></span>
+            <span class="dot" data-q="3"></span>
+          </div>
+          <div class="trivia__meter-label">Question <span id="qNumber">1</span> of 3</div>
+        </div>
+        <h2 id="questionText" class="trivia__question">Loading question…</h2>
+        <div id="answers" class="trivia__answers"></div>
+        <div id="triviaFeedback" class="trivia__feedback" aria-live="polite"></div>
+      </div>
+    </section>
+
+    <!-- Shot screen -->
+    <section id="shot" class="screen">
+      <header class="topbar">
+        <div class="topbar__score">
+          <span class="label">Round</span>
+          <span id="roundIndicator2">1 / 5</span>
+        </div>
+        <div class="topbar__score">
+          <span class="label">Goals</span>
+          <span id="scoreGoals2">0</span>
+        </div>
+        <div class="topbar__score">
+          <span class="label">Saves</span>
+          <span id="scoreSaves2">0</span>
+        </div>
+      </header>
+      <div class="stage">
+        <canvas id="pitch" width="960" height="600" aria-label="Penalty pitch"></canvas>
+        <div class="stage__hud">
+          <div class="power">
+            <span class="power__label">Power</span>
+            <div class="power__bar"><div id="powerFill" class="power__fill"></div></div>
+            <span id="powerValue" class="power__value">0%</span>
+          </div>
+          <div id="aimHint" class="aim-hint">Tap or click where you want to shoot</div>
+        </div>
+        <div id="resultBanner" class="result-banner"></div>
+      </div>
+    </section>
+
+    <!-- Final screen -->
+    <section id="final" class="screen">
+      <div class="final__card">
+        <h2 id="finalTitle">Full time</h2>
+        <p id="finalCopy" class="final__copy"></p>
+        <div class="final__scoreline">
+          <div><span class="label">Goals</span><span id="finalGoals">0</span></div>
+          <div><span class="label">Saves</span><span id="finalSaves">0</span></div>
+        </div>
+        <button id="btnReplay" class="btn btn--primary">Play again</button>
+        <p class="final__footer">Up the Arsenal. 🔴⚪</p>
+      </div>
+    </section>
+
+    <footer class="sitefoot">
+      <span>Built for Kai · kai.madlani.ai</span>
+    </footer>
+
+    <script src="trivia.js"></script>
+    <script src="game.js"></script>
+  </body>
+</html>

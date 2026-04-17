@@ -1,0 +1,78 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 200 240" width="200" height="240" role="img" aria-label="Kai's Gunners crest">
+  <defs>
+    <linearGradient id="shield" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#ff2733"/>
+      <stop offset="0.55" stop-color="#EF0107"/>
+      <stop offset="1" stop-color="#8a0208"/>
+    </linearGradient>
+    <linearGradient id="gold" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f6d679"/>
+      <stop offset="0.5" stop-color="#DBA111"/>
+      <stop offset="1" stop-color="#9a6b07"/>
+    </linearGradient>
+    <linearGradient id="metal" x1="0" y1="0" x2="0" y2="1">
+      <stop offset="0" stop-color="#f2f2f2"/>
+      <stop offset="1" stop-color="#9ba0ab"/>
+    </linearGradient>
+    <filter id="shadow" x="-20%" y="-20%" width="140%" height="140%">
+      <feGaussianBlur in="SourceAlpha" stdDeviation="2"/>
+      <feOffset dx="0" dy="2" result="off"/>
+      <feComponentTransfer><feFuncA type="linear" slope="0.45"/></feComponentTransfer>
+      <feMerge>
+        <feMergeNode/>
+        <feMergeNode in="SourceGraphic"/>
+      </feMerge>
+    </filter>
+  </defs>
+
+  <!-- Shield -->
+  <g filter="url(#shadow)">
+    <path d="M100 10
+             L180 36
+             C180 110 160 175 100 224
+             C40 175 20 110 20 36
+             Z"
+          fill="url(#shield)" stroke="#ffffff" stroke-width="3"/>
+    <!-- Gold inner border -->
+    <path d="M100 22
+             L170 44
+             C170 112 150 170 100 212
+             C50 170 30 112 30 44
+             Z"
+          fill="none" stroke="url(#gold)" stroke-width="2"/>
+  </g>
+
+  <!-- Cannon -->
+  <g transform="translate(30 110) rotate(-14)">
+    <!-- Barrel -->
+    <rect x="0" y="0" width="130" height="28" rx="4" fill="url(#metal)"/>
+    <rect x="0" y="0" width="130" height="6" fill="#ffffff" opacity="0.55"/>
+    <!-- Bands -->
+    <rect x="16" y="-2" width="10" height="32" fill="#4a4f5c"/>
+    <rect x="56" y="-2" width="10" height="32" fill="#4a4f5c"/>
+    <rect x="96" y="-2" width="10" height="32" fill="#4a4f5c"/>
+    <!-- Muzzle -->
+    <circle cx="130" cy="14" r="14" fill="#1a1d24"/>
+    <circle cx="130" cy="14" r="8" fill="#2f343f"/>
+    <!-- Wheel -->
+    <circle cx="28" cy="36" r="22" fill="url(#metal)" stroke="#2a2e38" stroke-width="2"/>
+    <circle cx="28" cy="36" r="6" fill="#2a2e38"/>
+    <g stroke="#2a2e38" stroke-width="2" stroke-linecap="round">
+      <line x1="28" y1="18" x2="28" y2="54"/>
+      <line x1="10" y1="36" x2="46" y2="36"/>
+      <line x1="15" y1="23" x2="41" y2="49"/>
+      <line x1="41" y1="23" x2="15" y2="49"/>
+    </g>
+    <!-- Carriage -->
+    <rect x="6" y="20" width="40" height="10" fill="#6a6f7c"/>
+  </g>
+
+  <!-- Banner -->
+  <g transform="translate(100 188)">
+    <path d="M-60 -2 L60 -2 L70 10 L55 22 L-55 22 L-70 10 Z"
+          fill="url(#gold)" stroke="#5a3f08" stroke-width="1.2"/>
+    <text x="0" y="16" text-anchor="middle"
+          font-family="Impact, 'Bebas Neue', sans-serif"
+          font-size="14" letter-spacing="2" fill="#2a1602">KAI'S GUNNERS</text>
+  </g>
+</svg>
